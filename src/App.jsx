@@ -31,7 +31,7 @@ const services = [
   {
     name: "Lijnen bijwerken",
     detail: "Strakke contouren en een nette afwerking.",
-    price: "€10",
+    price: "€15",
   },
   {
     name: "Online betalen",
