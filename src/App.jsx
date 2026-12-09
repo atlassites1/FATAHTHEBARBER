@@ -9,20 +9,40 @@ import {
 } from "lucide-react";
 import "./App.css";
 
+const BOOKING_URL =
+  "https://dashboard.knipklok.nl/shop/857/appointment/treatment/choose?shopId=857&bId=2690&shopSlug=nidaldebarber&barber=2690&bn=fatahthebarberr&redirect=https://knipklok.nl/shops/nidaldebarber";
+
 const photos = Array.from(
   { length: 8 },
   (_, index) => `/images/foto-${index + 1}.jpg`
 );
 
 const services = [
-  { name: "Fade", detail: "Low, mid, high of skin fade", price: "€30" },
-  { name: "Taper fade", detail: "Strak afgewerkt, tot in detail", price: "€30" },
-  { name: "Klassiek herenkapsel", detail: "Tijdloos en verzorgd", price: "€30" },
-  { name: "Modern kapsel", detail: "Textured crop en moderne stijlen", price: "€30" },
-  { name: "Buzz cut", detail: "Kort, clean en strak", price: "€20" },
-  { name: "Baard trimmen", detail: "Vorm, contouren en afwerking", price: "€15" },
-  { name: "Haar + baard", detail: "Een complete frisse look", price: "€40" },
-  { name: "Kinderen knippen", detail: "Een frisse coupe voor de jonge klant", price: "€20" },
+  {
+    name: "Knippen + baard",
+    detail: "Een complete verzorgde look, inclusief baardafwerking.",
+    price: "€25",
+  },
+  {
+    name: "Alleen knippen",
+    detail: "Een frisse coupe, strak geknipt tot in detail.",
+    price: "€20",
+  },
+  {
+    name: "Lijnen bijwerken",
+    detail: "Strakke contouren en een nette afwerking.",
+    price: "€10",
+  },
+  {
+    name: "Online betalen",
+    detail: "Toeslag bij het vooraf online voldoen van je afspraak.",
+    price: "+ €5",
+  },
+  {
+    name: "Te laat komen",
+    detail: "Toeslag bij te laat arriveren op je afspraak.",
+    price: "+ €5",
+  },
 ];
 
 function BarberPole() {
@@ -142,8 +162,16 @@ function PoleScene() {
   return (
     <>
       <ambientLight intensity={1.15} />
-      <directionalLight position={[4, 5, 6]} intensity={3.2} color="#fff9ed" />
-      <directionalLight position={[-4, 1, -3]} intensity={2.5} color="#B9D7AE" />
+      <directionalLight
+        position={[4, 5, 6]}
+        intensity={3.2}
+        color="#fff9ed"
+      />
+      <directionalLight
+        position={[-4, 1, -3]}
+        intensity={2.5}
+        color="#B9D7AE"
+      />
       <pointLight position={[0, -2, 4]} intensity={1.4} color="#B9D7AE" />
       <pointLight position={[2, 2, -2]} intensity={1.6} color="#ffffff" />
       <BarberPole />
@@ -168,11 +196,18 @@ function Navbar() {
 
       <nav className="nav-links">
         {links.map(([label, href]) => (
-          <a key={href} href={href}>{label}</a>
+          <a key={href} href={href}>
+            {label}
+          </a>
         ))}
       </nav>
 
-      <a className="book-button" href="#boeken">
+      <a
+        className="book-button"
+        href={BOOKING_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Boek een afspraak <ArrowUpRight size={15} />
       </a>
     </header>
@@ -198,7 +233,8 @@ function Photo({ src, alt, className = "", loading = "lazy", style }) {
       style={style}
       onError={(event) => {
         event.currentTarget.classList.add("photo-not-found");
-        event.currentTarget.alt = "Foto niet gevonden — controleer public/images";
+        event.currentTarget.alt =
+          "Foto niet gevonden — controleer public/images";
       }}
     />
   );
@@ -235,7 +271,9 @@ function App() {
 
       <main>
         <section className="hero" id="home">
-          <div className="hero-background-word" aria-hidden="true">FATAH</div>
+          <div className="hero-background-word" aria-hidden="true">
+            FATAH
+          </div>
 
           <div className="hero-copy">
             <div className="hero-kicker reveal">
@@ -256,9 +294,16 @@ function App() {
                 Een look die helemaal van jou is.
               </p>
 
-              <a href="#boeken" className="hero-cta">
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-cta"
+              >
                 <span>BOEK JE AFSPRAAK</span>
-                <span className="cta-icon"><ArrowUpRight size={20} /></span>
+                <span className="cta-icon">
+                  <ArrowUpRight size={20} />
+                </span>
               </a>
             </div>
           </div>
@@ -284,7 +329,9 @@ function App() {
             <ArrowDown size={15} />
           </a>
 
-          <div className="hero-counter">01 <span>/</span> 05</div>
+          <div className="hero-counter">
+            01 <span>/</span> 05
+          </div>
         </section>
 
         <section className="marquee" id="intro">
@@ -306,7 +353,11 @@ function App() {
           <div className="manifesto-index reveal">01 — MIJN FILOSOFIE</div>
           <div className="manifesto-content reveal">
             <Eyebrow>MEER DAN ALLEEN KNIPPEN</Eyebrow>
-            <h2>JOUW COUPE.<br />JOUW <span>IDENTITEIT.</span></h2>
+            <h2>
+              JOUW COUPE.
+              <br />
+              JOUW <span>IDENTITEIT.</span>
+            </h2>
             <div className="manifesto-foot">
               <p>
                 Een goede coupe verandert niet wie je bent.
@@ -314,45 +365,68 @@ function App() {
                 om precisie, persoonlijke aandacht en een resultaat
                 dat bij jouw stijl past.
               </p>
-              <a href="#over" className="round-link" aria-label="Meer over Fatah">
+              <a
+                href="#over"
+                className="round-link"
+                aria-label="Meer over Fatah"
+              >
                 <ArrowDown size={21} />
               </a>
             </div>
           </div>
         </section>
 
-        <section className="services section-wrap section-spacing" id="behandelingen">
+        <section
+          className="services section-wrap section-spacing"
+          id="behandelingen"
+        >
           <div className="section-topline reveal">
             <Eyebrow>02 — MIJN AANBOD</Eyebrow>
             <span>GOED HAAR IS GEEN TOEVAL.</span>
           </div>
 
           <div className="section-heading reveal">
-            <h2>DIENSTEN<br /><span>& PRIJZEN.</span></h2>
+            <h2>
+              DIENSTEN
+              <br />
+              <span>& PRIJZEN.</span>
+            </h2>
             <p>
-              Van clean en subtiel tot uitgesproken en fresh.
-              Kies de behandeling die bij jou past.
+              Van een frisse coupe tot strakke contouren.
+              Bekijk de behandelingen en kies wat bij jou past.
             </p>
           </div>
 
           <div className="service-list">
             {services.map((service, index) => (
-              <a className="service-row reveal" href="#boeken" key={service.name}>
+              <a
+                className="service-row reveal"
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                key={service.name}
+              >
                 <span className="service-number">
                   {String(index + 1).padStart(2, "0")}
                 </span>
+
                 <div className="service-info">
                   <h3>{service.name}</h3>
                   <p>{service.detail}</p>
                 </div>
+
                 <strong className="service-price">{service.price}</strong>
-                <span className="service-arrow"><ArrowUpRight size={19} /></span>
+
+                <span className="service-arrow">
+                  <ArrowUpRight size={19} />
+                </span>
               </a>
             ))}
           </div>
 
           <p className="price-note">
-            <strong>Prijzen zijn voorlopig en worden nog met Fatah afgestemd.</strong>
+            Alle genoemde prijzen zijn in euro's. De toeslagen gelden
+            wanneer de betreffende situatie van toepassing is.
           </p>
         </section>
 
@@ -364,6 +438,7 @@ function App() {
                 alt="Fatah in zijn barbershop"
                 className="about-image"
                 loading="eager"
+                style={{ objectFit: "cover" }}
               />
               <span className="image-index">FTB — AMSTERDAM</span>
               <span className="image-caption">DE PLEK. HET VAK.</span>
@@ -371,7 +446,11 @@ function App() {
 
             <div className="about-copy reveal">
               <Eyebrow>03 — OVER MIJ</Eyebrow>
-              <h2>OVER<br /><span>MIJ.</span></h2>
+              <h2>
+                OVER
+                <br />
+                <span>MIJ.</span>
+              </h2>
               <p>
                 Een goede coupe begint met luisteren. Wat past bij jou?
                 Welke stijl zoek je? En hoe zorgen we dat ieder detail klopt?
@@ -380,7 +459,12 @@ function App() {
                 Ik combineer persoonlijke aandacht met oog voor
                 afwerking. Geen haastwerk. Gewoon goed vakmanschap.
               </p>
-              <a href="#boeken" className="underlined-link">
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underlined-link"
+              >
                 KOM IN DE STOEL ZITTEN <ArrowUpRight size={17} />
               </a>
             </div>
@@ -394,7 +478,11 @@ function App() {
           </div>
 
           <div className="gallery-heading reveal">
-            <h2>RECENTE<br /><span>KNIPBEURTEN.</span></h2>
+            <h2>
+              RECENTE
+              <br />
+              <span>KNIPBEURTEN.</span>
+            </h2>
             <p>Bekijk mijn recente werk.</p>
           </div>
 
@@ -426,13 +514,22 @@ function App() {
           <div className="booking-bg-type">BOEK</div>
           <div className="booking-inner section-wrap reveal">
             <Eyebrow>05 — JOUW VOLGENDE STAP</Eyebrow>
-            <h2>JE KNIPBEURT<br /><span>WACHT OP JE.</span></h2>
+            <h2>
+              JE KNIPBEURT
+              <br />
+              <span>WACHT OP JE.</span>
+            </h2>
             <p>
-              Tijd voor een frisse look? Neem contact op
-              en plan jouw volgende afspraak bij Fatah.
+              Klaar voor een frisse look? Kies je behandeling
+              en plan eenvoudig je afspraak via Knipklok.
             </p>
-            <a href="#contact" className="booking-button">
-              <span>NEEM CONTACT OP</span>
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="booking-button"
+            >
+              <span>BOEK NU VIA KNIPKLOK</span>
               <ArrowUpRight size={20} />
             </a>
           </div>
@@ -441,7 +538,9 @@ function App() {
         <section className="contact section-wrap section-spacing" id="contact">
           <div className="contact-heading reveal">
             <Eyebrow>NEEM CONTACT OP</Eyebrow>
-            <h2>CONTACT<span>.</span></h2>
+            <h2>
+              CONTACT<span>.</span>
+            </h2>
           </div>
 
           <div className="contact-grid">
@@ -472,7 +571,9 @@ function App() {
             FATAH<span>THEBARBER</span><i>.</i>
           </a>
           <p>STRAKKE COUPES. GOEDE SFEER.</p>
-          <a href="#home" className="back-top">TERUG NAAR BOVEN ↑</a>
+          <a href="#home" className="back-top">
+            TERUG NAAR BOVEN ↑
+          </a>
         </div>
 
         <div className="footer-bottom section-wrap">
